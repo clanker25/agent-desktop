@@ -1,0 +1,44 @@
+mod adapter;
+pub(crate) mod capabilities;
+pub(crate) mod effect_witness;
+pub(crate) mod element;
+pub(crate) mod hit_test;
+pub(crate) mod interfaces;
+pub(crate) mod live_read;
+pub(crate) mod menu;
+pub(crate) mod observe;
+pub(crate) mod placement;
+pub(crate) mod properties;
+pub(crate) mod resolve;
+pub(crate) mod surfaces;
+#[cfg(test)]
+pub(crate) mod test_support;
+pub(crate) mod vocabulary;
+mod walk;
+
+pub(crate) use effect_witness::read_effect_witness;
+pub(crate) use element::AtspiElement;
+pub(crate) use element::atspi_element;
+pub(crate) use element::child_list::list_children;
+pub(crate) use element::child_view::presented_children;
+pub(crate) use element::{ChildAddress, RawNode};
+pub(crate) use hit_test::hit_test;
+pub(crate) use live_read::{
+    get_element_bounds, get_live_actions, get_live_element, get_live_state, get_live_value,
+};
+pub(crate) use observe::node_evidence::ObservedRead;
+pub(crate) use observe::observe_tree;
+pub(crate) use placement::extents::Extents;
+pub(crate) use properties::field::Field;
+pub(crate) use properties::field::NodeProperties;
+pub(crate) use properties::field::NodeTraits;
+pub(crate) use properties::field::ReadPurpose;
+pub(crate) use properties::node_read::{COMPONENT_INTERFACE, call, read_node, read_node_for};
+pub(crate) use resolve::resolve_source::{resolve_element_strict, resolve_locator_anchor};
+pub(crate) use vocabulary::label_read::LabelOutcome;
+pub(crate) use walk::Expansion;
+pub(crate) use walk::NodeClass;
+pub(crate) use walk::Walk;
+pub(crate) use walk::WalkCounts;
+pub(crate) use walk::WalkLimits;
+pub(crate) use walk::WalkedNode;
